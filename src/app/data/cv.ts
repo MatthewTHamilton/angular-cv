@@ -61,6 +61,7 @@ export const cv: Cv = {
     'I work across the stack, but I’m happiest on the frontend—turning product ideas into interfaces that feel fast and easy to use, and tying them to solid APIs when the job calls for it. Remote and hybrid setups work well for me.',
   links: [
     { label: 'Email', href: 'mailto:work.hamiltonhealthandfitness@gmail.com' },
+    { label: 'GitHub', href: 'https://github.com/MatthewTHamilton' },
     {
       label: 'LinkedIn',
       href: 'https://www.linkedin.com/in/matthew-hamilton-5461282a1/',
@@ -114,7 +115,7 @@ export const cv: Cv = {
       summary:
         'This site: the same CV as a progressive web app with section pagination, a dropdown menu, light/dark theme, and offline-friendly caching. Built to show how I structure Angular apps—typed content, standalone components, and routing that stays shareable.',
       stack: ['Angular', 'TypeScript', 'PWA'],
-      href: null,
+      href: 'https://github.com/MatthewTHamilton/angular-cv',
     },
     {
       name: 'CV portfolio — React',

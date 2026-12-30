@@ -17,7 +17,7 @@ import type { CvProject } from '../data/cv';
               }
             </ul>
             @if (project.href) {
-              <a [href]="project.href">View project</a>
+              <a [href]="project.href" target="_blank" rel="noopener noreferrer">View on GitHub</a>
             }
           </li>
         }
