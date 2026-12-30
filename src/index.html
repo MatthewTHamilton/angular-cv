@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Matthew Hamilton — Full stack developer</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3effa" />
+    <meta
+      name="description"
+      content="Full stack developer with a frontend focus. Open to remote and hybrid work. CV of Matthew Hamilton."
+    />
+    <meta property="og:title" content="Matthew Hamilton — Full stack developer" />
+    <meta
+      property="og:description"
+      content="Full stack developer with a frontend focus. Open to remote and hybrid work. CV of Matthew Hamilton."
+    />
+    <meta property="og:type" content="profile" />
+    <link rel="icon" type="image/png" href="icons/icon-32.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Matthew Hamilton",
+        "jobTitle": "Full stack developer",
+        "email": "work.hamiltonhealthandfitness@gmail.com",
+        "url": "https://www.linkedin.com/in/matthew-hamilton-5461282a1/",
+        "sameAs": ["https://www.linkedin.com/in/matthew-hamilton-5461282a1/"],
+        "description": "Full stack developer with a frontend focus, open to remote and hybrid work."
+      }
+    </script>
+    <script>
+      try {
+        var storedTheme = localStorage.getItem('angular-cv-theme');
+        if (storedTheme !== 'light' && storedTheme !== 'dark') {
+          storedTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = storedTheme;
+        document.documentElement.style.colorScheme = storedTheme;
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+    <noscript>Please enable JavaScript to continue using this application.</noscript>
+  </body>
+</html>
