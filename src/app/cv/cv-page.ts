@@ -27,22 +27,34 @@ import { SkillsSection } from './skills-section';
     <div class="screen-only">
       @switch (activePage()) {
         @case ('overview') {
-          <app-hero [cv]="cv" />
+          <div class="page-panel">
+            <app-hero [cv]="cv" />
+          </div>
         }
         @case ('experience') {
-          <app-experience-section [roles]="cv.experience" />
+          <div class="page-panel">
+            <app-experience-section [roles]="cv.experience" />
+          </div>
         }
         @case ('projects') {
-          <app-projects-section [projects]="cv.projects" />
+          <div class="page-panel">
+            <app-projects-section [projects]="cv.projects" />
+          </div>
         }
         @case ('skills') {
-          <app-skills-section [groups]="cv.skills" />
+          <div class="page-panel">
+            <app-skills-section [groups]="cv.skills" />
+          </div>
         }
         @case ('education') {
-          <app-education-section [entries]="cv.education" />
+          <div class="page-panel">
+            <app-education-section [entries]="cv.education" />
+          </div>
         }
         @case ('contact') {
-          <app-contact-section [cv]="cv" />
+          <div class="page-panel">
+            <app-contact-section [cv]="cv" />
+          </div>
         }
       }
       <app-cv-pagination />

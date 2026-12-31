@@ -42,6 +42,9 @@ body {
   font-family: 'Segoe UI', system-ui, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.6;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
 }
 
 h1,
@@ -88,6 +91,21 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 
+.link-row a,
+.project-card a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent-text) 35%, transparent);
+  text-underline-offset: 3px;
+  transition:
+    color 180ms ease,
+    text-decoration-color 180ms ease;
+}
+
+.link-row a:hover,
+.project-card a:hover {
+  text-decoration-color: var(--accent-text);
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -121,6 +139,9 @@ input {
   background: color-mix(in srgb, var(--bg) 90%, transparent);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(12px);
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease;
 }
 
 .header-inner,
@@ -246,8 +267,33 @@ nav ul,
   display: block;
 }
 
+.page-panel {
+  animation: cv-page-enter 250ms ease-out both;
+}
+
+@keyframes cv-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .print-only {
   display: none;
+}
+
+.theme-toggle,
+.text-button,
+.section-select {
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    border-color 200ms ease;
 }
 
 .theme-toggle,
@@ -281,6 +327,23 @@ section[id] {
   display: grid;
   gap: 1.5rem;
   padding: 3.2rem 0 0.5rem;
+}
+
+.hero-stagger {
+  animation: hero-rise 520ms ease-out both;
+  animation-delay: calc(var(--stagger, 0) * 60ms);
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .eyebrow,
@@ -343,6 +406,20 @@ section[id] {
   border: 1px solid var(--line);
   border-radius: 1rem;
   padding: 1.1rem 1.15rem 1.2rem;
+  transition:
+    transform 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    background-color 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover,
+  .skill-grid > li:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+    box-shadow: 0 10px 28px color-mix(in srgb, var(--accent) 14%, transparent);
+  }
 }
 
 .project-card h3,
@@ -368,6 +445,9 @@ section[id] {
   padding: 1.2rem 0 2rem;
   color: var(--muted);
   border-top: 1px solid var(--line);
+  transition:
+    color 220ms ease,
+    border-color 220ms ease;
 }
 
 @media (min-width: 800px) {
@@ -389,6 +469,31 @@ section[id] {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .page-panel,
+  .hero-stagger {
+    animation: none;
+  }
+
+  body,
+  .site-header,
+  .project-card,
+  .skill-grid > li,
+  .theme-toggle,
+  .text-button,
+  .section-select,
+  .link-row a,
+  .project-card a {
+    transition: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .project-card:hover,
+    .skill-grid > li:hover {
+      transform: none;
+      box-shadow: none;
+    }
   }
 }
 
